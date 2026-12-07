@@ -402,7 +402,7 @@ const PECAS = [
     marcas: ["plastiben"] },
   { id: "trilho-inferior", nome: "Trilho inferior", x: 29.1, y: 88.5, img: "zoom-trilho-inferior.webp",
     texto: "O trilho de alumínio no chão, por onde as portas correm.",
-    marcas: ["alumiconte"] },
+    marcas: ["alumiconte", "mmn"] },
   { id: "embalagem", nome: "Embalagem", x: 88.3, y: 80.7, img: "zoom-embalagem.webp",
     texto: "A caixa de papelão, a fita adesiva, as cantoneiras de isopor e o filme stretch que protegem o móvel até chegar ao cliente.",
     marcas: ["bragagnolo", "alcaplas", "sannypack", "benpor"] },
