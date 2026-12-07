@@ -557,3 +557,10 @@ h1, h2, h3 { overflow-wrap: break-word; }
   .rep-hero h1 { font-size: clamp(1.625rem, 8.5vw, 2.5rem); }
   .sec-head h2 { font-size: min(2rem, 9vw); }
 }
+/* rótulo fixo ao lado de um ponto do roupeiro (ex.: Embalagens) */
+.spot-tag {
+  position: absolute; right: 20px; top: -14px; padding: 4px 10px; border-radius: 999px;
+  background: var(--white); color: var(--ink); font-weight: 750; font-size: .8125rem; line-height: 20px;
+  white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(13, 24, 48, .35);
+}
+@media (max-width: 560px) { .spot-tag { right: 14px; top: -11px; padding: 1px 7px; font-size: .6875rem; } }

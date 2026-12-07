@@ -382,28 +382,34 @@ REPRESENTADAS.sort((a, b) => ORDEM.indexOf(a.slug) - ORDEM.indexOf(b.slug));
 // x/y = posição do ponto clicável na foto, em % da largura e da altura.
 // img = foto de detalhe que aparece ao lado quando a peça é escolhida.
 const PECAS = [
-  { id: "led", nome: "Iluminação LED", x: 43.6, y: 14.3, img: "zoom-led.webp",
-    texto: "As fitas de LED em perfil de alumínio com difusor, embaixo das prateleiras e nas laterais: luz contínua, sem pontos aparentes.",
-    marcas: ["iluminium", "ageplast", "alumiconte"] },
-  { id: "puxadores", nome: "Puxadores", x: 43.6, y: 61.7, img: "zoom-puxadores.webp",
-    texto: "Os puxadores das gavetas, com acabamento metalizado.",
-    marcas: ["puxe", "formato"] },
-  { id: "corredica", nome: "Corrediça telescópica", x: 63.4, y: 63.8, img: "zoom-corredica.webp",
-    texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
-    marcas: ["hd-ferragens"] },
-  { id: "trilho-superior", nome: "Trilho superior", x: 29.1, y: 9.1, img: "zoom-trilho-superior.webp",
+  { id: "led", nome: "Iluminação LED", x: 43.6, y: 14.7, img: "zoom-led.webp",
+    texto: "A fita de LED e o perfil difusor embaixo das prateleiras: luz contínua, sem pontos aparentes.",
+    marcas: ["iluminium", "ageplast"] },
+  { id: "trilho-superior", nome: "Trilho superior", x: 50.9, y: 11.2, img: "zoom-trilho-superior.webp",
     texto: "O trilho de plástico no alto do roupeiro, onde correm as guias das portas.",
     marcas: ["alpa"] },
+  { id: "puxador-porta", nome: "Puxador da porta", x: 21.2, y: 46.9, img: "zoom-puxador-porta.webp",
+    texto: "O puxador em perfil de alumínio na borda da porta de correr.",
+    marcas: ["mmn"] },
+  { id: "puxadores", nome: "Puxadores das gavetas", x: 43.6, y: 61.7, img: "zoom-puxadores.webp",
+    texto: "Os puxadores de alça das gavetas, com acabamento metalizado.",
+    marcas: ["puxe"] },
+  { id: "puxador-bolinha", nome: "Puxador bolinha", x: 56.8, y: 67.4, img: "zoom-puxador-bolinha.webp",
+    texto: "O puxador bolinha das gavetas, injetado e com acabamento metalizado.",
+    marcas: ["formato"] },
+  { id: "corredica", nome: "Corrediça telescópica", x: 46.7, y: 74.9, img: "zoom-corredica.webp",
+    texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
+    marcas: ["hd-ferragens"] },
   { id: "vidro", nome: "Vidro, perfil e baguete", x: 71.9, y: 33.9, img: "zoom-vidro.webp",
     texto: "O vidro fumê da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
-    marcas: ["glass-house", "alumiconte", "mmn", "ageplast"] },
+    marcas: ["glass-house", "ageplast", "alumiconte"] },
   { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71.9, y: 88.0, img: "zoom-sistema-correr.webp",
     texto: "A roldana que faz a porta deslizar, com parafuso para regular a altura.",
     marcas: ["plastiben"] },
-  { id: "trilho-inferior", nome: "Trilho inferior", x: 29.1, y: 88.5, img: "zoom-trilho-inferior.webp",
+  { id: "trilho-inferior", nome: "Trilho inferior", x: 50.9, y: 87.5, img: "zoom-trilho-inferior.webp",
     texto: "O trilho de alumínio no chão, por onde as portas correm.",
-    marcas: ["alumiconte", "mmn"] },
-  { id: "embalagem", nome: "Embalagem", x: 88.3, y: 80.7, img: "zoom-embalagem.webp",
+    marcas: ["mmn"] },
+  { id: "embalagem", nome: "Embalagens", rotulo: "Embalagens", x: 88.3, y: 80.7, img: "zoom-embalagem.webp",
     texto: "A caixa de papelão, a fita adesiva, as cantoneiras de isopor e o filme stretch que protegem o móvel até chegar ao cliente.",
     marcas: ["bragagnolo", "alcaplas", "sannypack", "benpor"] },
 ];
@@ -659,7 +665,7 @@ function popHtml(p, base) {
 function room(base) {
   // O cartão abre para o lado com mais espaço: direita/esquerda e para baixo/cima
   const spots = PECAS.map((p, i) => `<div class="hot" style="left:${p.x}%;top:${p.y}%" data-h="${p.x > 55 ? "l" : "r"}" data-v="${p.y < 35 ? "d" : p.y > 65 ? "u" : "c"}">
-            <button type="button" class="spot" data-peca="${p.id}" aria-label="${esc(p.nome)}" aria-controls="pop-${p.id}" aria-expanded="false"></button>
+            <button type="button" class="spot" data-peca="${p.id}" aria-label="${esc(p.nome)}" aria-controls="pop-${p.id}" aria-expanded="false"></button>${p.rotulo ? `<span class="spot-tag" aria-hidden="true">${esc(p.rotulo)}</span>` : ""}
             ${popHtml(p, base)}
           </div>`).join("\n          ");
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
