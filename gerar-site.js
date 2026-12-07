@@ -378,34 +378,34 @@ const REPRESENTADAS = [
 const ORDEM = ["glass-house", "alumiconte", "bragagnolo", "alcaplas", "hd-ferragens", "puxe", "formato", "alpa", "plastiben", "ageplast", "iluminium", "mmn", "benpor", "sannypack"];
 REPRESENTADAS.sort((a, b) => ORDEM.indexOf(a.slug) - ORDEM.indexOf(b.slug));
 
-// Peças do roupeiro (foto images/roupeiro/roupeiro-2000.webp).
+// Peças do roupeiro (foto images/roupeiro/roupeiro-1376.webp).
 // x/y = posição do ponto clicável na foto, em % da largura e da altura.
 // img = foto de detalhe que aparece ao lado quando a peça é escolhida.
 const PECAS = [
-  { id: "led", nome: "Espelho com LED", x: 34.1, y: 17.9, img: "zoom-led.webp",
-    texto: "A fita de LED que contorna o espelho e o perfil difusor que deixa a luz contínua, sem pontos aparentes.",
-    marcas: ["iluminium", "ageplast"] },
-  { id: "puxadores", nome: "Puxadores", x: 25.4, y: 59.7, img: "zoom-puxadores.webp",
+  { id: "led", nome: "Iluminação LED", x: 43.6, y: 14.3, img: "zoom-led.webp",
+    texto: "As fitas de LED em perfil de alumínio com difusor, embaixo das prateleiras e nas laterais: luz contínua, sem pontos aparentes.",
+    marcas: ["iluminium", "ageplast", "alumiconte"] },
+  { id: "puxadores", nome: "Puxadores", x: 43.6, y: 61.7, img: "zoom-puxadores.webp",
     texto: "Os puxadores das gavetas, com acabamento metalizado.",
     marcas: ["puxe", "formato"] },
-  { id: "corredica", nome: "Corrediça telescópica", x: 32.2, y: 70.5, img: "zoom-corredica.webp",
+  { id: "corredica", nome: "Corrediça telescópica", x: 63.4, y: 63.8, img: "zoom-corredica.webp",
     texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
     marcas: ["hd-ferragens"] },
-  { id: "trilho-superior", nome: "Trilho superior", x: 44.3, y: 11.1, img: "zoom-trilho-superior.webp",
+  { id: "trilho-superior", nome: "Trilho superior", x: 29.1, y: 9.1, img: "zoom-trilho-superior.webp",
     texto: "O trilho de plástico no alto do roupeiro, onde correm as guias das portas.",
     marcas: ["alpa"] },
-  { id: "sistema-correr", nome: "Sistema de porta de correr", x: 68.3, y: 88.4, img: "zoom-sistema-correr.webp",
+  { id: "vidro", nome: "Vidro, perfil e baguete", x: 71.9, y: 33.9, img: "zoom-vidro.webp",
+    texto: "O vidro fumê da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
+    marcas: ["glass-house", "alumiconte", "mmn", "ageplast"] },
+  { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71.9, y: 88.0, img: "zoom-sistema-correr.webp",
     texto: "A roldana que faz a porta deslizar, com parafuso para regular a altura.",
     marcas: ["plastiben"] },
-  { id: "trilho-inferior", nome: "Trilho inferior", x: 44.6, y: 89.2, img: "zoom-trilho-inferior.webp",
+  { id: "trilho-inferior", nome: "Trilho inferior", x: 29.1, y: 88.5, img: "zoom-trilho-inferior.webp",
     texto: "O trilho de alumínio no chão, por onde as portas correm.",
     marcas: ["alumiconte"] },
-  { id: "vidro", nome: "Vidro, perfil e baguete", x: 61.3, y: 66.5, img: "zoom-vidro.webp",
-    texto: "O vidro da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
-    marcas: ["glass-house", "alumiconte", "ageplast"] },
-  { id: "embalagem", nome: "Embalagem", x: 79.6, y: 76.5, img: "zoom-embalagem.webp",
-    texto: "A caixa de papelão e o filme plástico que protegem o móvel até chegar ao cliente.",
-    marcas: ["bragagnolo", "alcaplas"] },
+  { id: "embalagem", nome: "Embalagem", x: 88.3, y: 80.7, img: "zoom-embalagem.webp",
+    texto: "A caixa de papelão, a fita adesiva, as cantoneiras de isopor e o filme stretch que protegem o móvel até chegar ao cliente.",
+    marcas: ["bragagnolo", "alcaplas", "sannypack", "benpor"] },
 ];
 
 // ---------------------------------------------------------
@@ -665,7 +665,7 @@ function room(base) {
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
   return `<div class="room" data-sel="${PECAS[0].id}">
         <div class="room-stage">
-          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1116" alt="Quarto com roupeiro de portas de correr, nicho com espelho iluminado, gavetas e caixas de embalagem" loading="lazy">
+          <img class="room-photo" src="${base}images/roupeiro/roupeiro-800.webp" srcset="${base}images/roupeiro/roupeiro-800.webp 800w, ${base}images/roupeiro/roupeiro-1376.webp 1376w" sizes="(min-width: 1180px) 1100px, 100vw" width="1376" height="768" alt="Roupeiro com portas de correr de vidro fumê, interior em madeira iluminado por fitas de LED, gavetas e caixas de embalagem ao lado" loading="lazy">
           ${spots}
         </div>
         <div class="room-panel">
