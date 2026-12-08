@@ -23,6 +23,6 @@ Textos, equipe e representadas ficam no topo de `gerar-site.js`. Depois de edita
 Abra http://localhost:5173
 
 ## Antes de publicar
-1. Mover os catálogos PDF para uma pasta `catalogos/` (hoje apontam para `wp-content/uploads`, que some quando o WordPress sair) e atualizar os links em `gerar-site.js`.
+1. ~~Catálogos PDF~~: feito, estão em `catalogos/` com o nome da empresa (sem ano). Para trocar um, substitua o arquivo mantendo o nome.
 2. Fazer backup completo do WordPress (WPvivid) antes de trocar.
 3. Subir todos os arquivos na raiz da hospedagem.

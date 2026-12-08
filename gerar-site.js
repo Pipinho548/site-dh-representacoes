@@ -58,6 +58,8 @@ const vendedoresDe = (slug) => EQUIPE.filter((p) => (p.atende || []).includes(sl
 const primeiroNome = (p) => p.nome.split(" ")[0];
 
 // Textos conferidos nos sites oficiais das representadas (novembro de 2026).
+// Link de catálogo: endereço completo (site da indústria) ou arquivo em catalogos/ (servido pelo próprio site).
+const linkPdf = (u, base) => (/^https?:/.test(u) ? u : base + u);
 // catalogo = catálogo principal (botão do card); catalogosExtras = outros PDFs na página da empresa.
 // Catálogos em dhrepresentacoes.com.br/wp-content: mover para a pasta do site antes de desligar o WordPress.
 const REPRESENTADAS = [
@@ -79,7 +81,7 @@ const REPRESENTADAS = [
       "Acessórios: suportes de prateleira, divisores de gaveta, guias, fechos e cantoneiras",
       "Dispositivo antitombamento, sapatas e bases para dobradiça",
     ],
-    catalogo: "https://dhrepresentacoes.com.br/wp-content/uploads/2024/10/ALPA-CATALOGO-24.pdf",
+    catalogo: "catalogos/Alpa.pdf",
     site: "https://alpaindustrial.com.br/",
     logo: "logo-alpa.webp",
     fotos: [{ src: "alpa-industria.webp", alt: "Parque industrial da Alpa" }],
@@ -126,7 +128,7 @@ const REPRESENTADAS = [
       "Pés, ponteiras e cabideiros",
       "Lâminas de madeira",
     ],
-    catalogo: "https://hdferragens.com.br/documento/catalogo/Cat%C3%A1logo%20HD%20Ferragens.pdf",
+    catalogo: "catalogos/HD-Ferragens.pdf",
     site: "https://hdferragens.com.br/",
     logo: "logo-hd-ferragens.webp",
     videos: [{ id: "FnHb5pPcOz4", titulo: "HD Ferragens para móveis" }, { id: "TulEtDZl5Aw", titulo: "Fornecedor de ferragens para todo o Brasil" }], // canal oficial no YouTube (autoria conferida)
@@ -148,7 +150,8 @@ const REPRESENTADAS = [
       "Chapas angulares e chapa engate sofá",
       "Porta-panos",
     ],
-    catalogo: "https://dhrepresentacoes.com.br/wp-content/uploads/2024/10/FOLDER-PUXADORES-1_compressed.pdf",
+    catalogo: "catalogos/Puxe-Puxadores.pdf",
+    catalogosExtras: [{ nome: "Catálogo de acessórios (PDF)", url: "catalogos/Puxe-Acessorios.pdf" }],
     site: "https://puxecomponentes.com.br/",
     logo: "logo-puxe.webp",
     fotos: [{ src: "puxe-empresa.webp", alt: "Sede da Puxe Componentes" }],
@@ -169,7 +172,7 @@ const REPRESENTADAS = [
       "Metalização em alto-vácuo e pintura robotizada",
       "Produtos especiais sob consulta",
     ],
-    catalogo: "https://dhrepresentacoes.com.br/wp-content/uploads/2023/01/Catalogo-Formato.pdf",
+    catalogo: "catalogos/Formato.pdf",
     site: "https://sulformato.com.br/",
     logo: "logo-formato.webp",
     fotos: [{ src: "formato-fachada.webp", alt: "Fachada da Formato" }],
@@ -231,7 +234,7 @@ const REPRESENTADAS = [
       "São cerca de 50 mil m² de área construída — o maior parque de processamento de vidros do Brasil —, com processos industriais e logísticos avançados para atender os mercados nacional e internacional.",
     ],
     linhas: ["Vidros processados"],
-    catalogo: "https://dhrepresentacoes.com.br/wp-content/uploads/2024/10/Catalogo_Glass-House.pdf",
+    catalogo: "catalogos/Glass-House.pdf",
     logo: "logo-glass-house.webp",
     fotos: [{ src: "glass-house-industria.webp", alt: "Indústria da Glass House" }],
   },
@@ -305,7 +308,7 @@ const REPRESENTADAS = [
       "Embalagens e reembalagens industriais",
       "Gestão de resíduos e logística reversa",
     ],
-    catalogo: "https://dhrepresentacoes.com.br/wp-content/uploads/2023/06/FOLDER-PRODUTOS-ALCAPLAS3-1.pdf",
+    catalogo: "catalogos/Alcaplas.pdf",
     site: "https://www.alcaplas.com.br/",
     logo: "logo-alcaplas.webp",
     videos: [{ id: "o-5M1wQ3vqE", titulo: "Transformando o plástico. Transformando o futuro." }, { id: "yeJV86R2COA", titulo: "Processo de produção Alcaplas" }], // canal oficial no YouTube (autoria conferida)
@@ -332,7 +335,8 @@ const REPRESENTADAS = [
       "Barra chata, cantoneiras, vergalhões, perfil U e tubos",
       "Linhas Easy, Elite, Faceal, Pull e Seven",
     ],
-    catalogosExtras: [{ nome: "Catálogos no site da MMN", url: "https://mmnaluminio.com.br/catalogos/novo-catalogo-mmn/" }],
+    catalogo: "catalogos/MMN.pdf",
+    catalogosExtras: [{ nome: "Perfis para portas de vidro (PDF)", url: "catalogos/MMN-Portas.pdf" }],
     site: "https://mmnaluminio.com.br/",
     logo: "logo-mmn.webp",
     videos: [{ id: "-TIuQpvBOdM", titulo: "MMN – Institucional" }], // canal oficial no YouTube (autoria conferida)
@@ -370,7 +374,7 @@ const REPRESENTADAS = [
       "Cinta de arquear PET, manual e para máquinas",
       "Seladoras de caixas, dispensadoras e arqueadoras",
     ],
-    catalogo: "https://sannypack.com.br/wp-content/uploads/2026/03/Catalogo-Sannypack.pdf",
+    catalogo: "catalogos/Sannypack.pdf",
     site: "https://sannypack.com.br/",
     logo: "logo-sannypack.svg",
     fotos: [],
@@ -586,7 +590,7 @@ function repRow(r, base) {
             </div>
             <p class="rep-where">${onde.map(esc).join("<br>")}</p>
             <div class="rep-act">
-              ${r.catalogo ? `<a class="btn btn-line" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : ""}
+              ${r.catalogo ? `<a class="btn btn-line" href="${linkPdf(r.catalogo, base)}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : ""}
               <a class="btn btn-text" href="${url}">Ver indústria</a>
             </div>
           </li>`;
@@ -603,7 +607,7 @@ function repCard(r, base) {
             <p>${esc(r.resumo)}</p>
             <div class="rep-card-act">
               <a class="btn btn-line" href="${url}">Ver indústria</a>
-              ${r.catalogo ? `<a class="btn btn-text" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : r.semCatalogo ? "" : `<a class="btn btn-text" href="${wa(SITE.whatsapp, `Olá! Vim pelo site da DH Representações e gostaria de receber o catálogo da ${r.nome}.`)}" target="_blank" rel="noopener">Pedir catálogo</a>`}
+              ${r.catalogo ? `<a class="btn btn-text" href="${linkPdf(r.catalogo, base)}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : r.semCatalogo ? "" : `<a class="btn btn-text" href="${wa(SITE.whatsapp, `Olá! Vim pelo site da DH Representações e gostaria de receber o catálogo da ${r.nome}.`)}" target="_blank" rel="noopener">Pedir catálogo</a>`}
             </div>
           </div>
         </li>`;
@@ -887,8 +891,8 @@ function pageRep(r) {
   if (r.certificacoes && r.certificacoes.length) facts.push(`<div><dt>Certificações</dt><dd>${r.certificacoes.map(esc).join(", ")}</dd></div>`);
 
   const actions = [`<a class="btn btn-whats btn-lg" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Pedir orçamento</a>`];
-  if (r.catalogo) actions.push(`<a class="btn btn-line btn-lg" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo em PDF</a>`);
-  (r.catalogosExtras || []).forEach((c) => actions.push(`<a class="btn btn-line btn-lg" href="${c.url}" target="_blank" rel="noopener">${icon("download")} ${esc(c.nome)}</a>`));
+  if (r.catalogo) actions.push(`<a class="btn btn-line btn-lg" href="${linkPdf(r.catalogo, base)}" target="_blank" rel="noopener">${icon("download")} Catálogo em PDF</a>`);
+  (r.catalogosExtras || []).forEach((c) => actions.push(`<a class="btn btn-line btn-lg" href="${linkPdf(c.url, base)}" target="_blank" rel="noopener">${icon("download")} ${esc(c.nome)}</a>`));
   if (r.site) actions.push(`<a class="btn btn-text" href="${r.site}" target="_blank" rel="noopener">Site da ${esc(r.nome)} ${icon("external")}</a>`);
 
   const linhas = r.linhas && r.linhas.length
