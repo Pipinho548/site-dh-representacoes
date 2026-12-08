@@ -785,7 +785,7 @@ function pageHome() {
       <div class="office-contacts">
         <h3>Gerência</h3>
         <ul>
-          ${GERENCIA.map((p) => `<li><strong>${esc(p.nome)}</strong><span>${esc(p.cargo)}</span><a href="${wa(p.fone, `Olá, ${primeiroNome(p)}! Vim pelo site da DH Representações.`)}" target="_blank" rel="noopener">${icon("whats")} ${formatFone(p.fone)}</a><a href="mailto:${p.email}">${icon("mail")} ${p.email}</a></li>`).join("")}
+          ${GERENCIA.map((p) => `<li${fotoPessoa(p) ? ' class="has-photo"' : ""}>${fotoPessoa(p) ? `<img class="office-photo" src="${base}${fotoPessoa(p)}" alt="" width="64" height="64" loading="lazy">` : ""}<strong>${esc(p.nome)}</strong><span>${esc(p.cargo)}</span><a href="${wa(p.fone, `Olá, ${primeiroNome(p)}! Vim pelo site da DH Representações.`)}" target="_blank" rel="noopener">${icon("whats")} ${formatFone(p.fone)}</a><a href="mailto:${p.email}">${icon("mail")} ${p.email}</a></li>`).join("")}
         </ul>
       </div>
     </div>

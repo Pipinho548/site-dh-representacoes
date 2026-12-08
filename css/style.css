@@ -390,6 +390,12 @@ img.logo-on-dark { background: var(--ink); }
 .office-contacts h3 { font-size: 1.125rem; margin-bottom: 14px; }
 .office-contacts ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
 .office-contacts li { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 8px 22px; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.office-contacts li.has-photo { grid-template-columns: 64px auto auto; }
+.office-photo { grid-row: span 2; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--alu); }
+@media (max-width: 420px) {
+  .office-contacts li.has-photo { grid-template-columns: 52px minmax(0, 1fr); }
+  .office-contacts li.has-photo .office-photo { width: 52px; height: 52px; grid-row: span 4; align-self: start; }
+}
 .office-contacts strong { color: var(--ink); font-stretch: 112%; font-weight: 760; }
 .office-contacts span { color: var(--blue); font-weight: 600; font-size: .9375rem; }
 .office-contacts a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: .9375rem; }
