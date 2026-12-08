@@ -387,9 +387,9 @@ img.logo-on-dark { background: var(--ink); }
 .office-contacts { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .office-contacts h3 { font-size: 1.125rem; margin-bottom: 14px; }
 .office-contacts ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
-.office-contacts li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.office-contacts li { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 8px 22px; padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
 .office-contacts strong { color: var(--ink); font-stretch: 112%; font-weight: 760; }
-.office-contacts span { color: var(--blue); font-weight: 600; font-size: .9375rem; flex: 1 1 auto; }
+.office-contacts span { color: var(--blue); font-weight: 600; font-size: .9375rem; }
 .office-contacts a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: .9375rem; }
 .office-contacts a .icon { color: var(--steel); }
 @media (max-width: 560px) {
