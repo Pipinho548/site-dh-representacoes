@@ -1,7 +1,6 @@
 # Redirecionamentos dos endereços antigos (WordPress) para o site novo
 # Mantém o Google e links salvos funcionando.
 Redirect 301 /glass-house/ /representadas/glass-house.html
-Redirect 301 /alumiconte/ /representadas/alumiconte.html
 Redirect 301 /bragagnolo/ /representadas/bragagnolo.html
 Redirect 301 /alcaplas/ /representadas/alcaplas.html
 Redirect 301 /hd-ferragens/ /representadas/hd-ferragens.html
@@ -16,6 +15,8 @@ Redirect 301 /benpor/ /representadas/benpor.html
 Redirect 301 /sannypack/ /representadas/sannypack.html
 Redirect 301 /politicas-de-privacidade/ /politica-de-privacidade.html
 Redirect 301 /sample-page/ /
+Redirect 301 /alumiconte/ /representadas/
+Redirect 301 /representadas/alumiconte.html /representadas/
 
 ErrorDocument 404 /404.html
 

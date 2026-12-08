@@ -51,7 +51,7 @@ const EQUIPE = [
   { nome: "Fausto Manto",     cargo: "Representante comercial", fone: "54999300433", email: "fausto@dh.ind.br",
     atende: ["puxe", "alcaplas", "formato"] },
   { nome: "Higor dos Reis",   cargo: "Representante comercial", fone: "47997689965", email: "higor@dh.ind.br",
-    atende: ["glass-house", "alcaplas", "ageplast", "puxe", "iluminium", "alumiconte"], regiao: "Litoral de Santa Catarina" },
+    atende: ["glass-house", "alcaplas", "ageplast", "puxe", "iluminium"], regiao: "Litoral de Santa Catarina" },
 ];
 EQUIPE.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")); // ordem alfabética em todo o site
 const vendedoresDe = (slug) => EQUIPE.filter((p) => (p.atende || []).includes(slug));
@@ -200,32 +200,6 @@ const REPRESENTADAS = [
     site: "https://www.ageplast.com.br",
     logo: "logo-ageplast.svg",
     fotos: [{ src: "ageplast-industria.webp", alt: "Indústria de perfis plásticos da Ageplast" }],
-  },
-  {
-    slug: "alumiconte", nome: "Alumiconte", segmento: "perfis",
-    resumo: "Perfis de alumínio para móveis, componentes e persianas, com mais de 4.500 itens.",
-    local: "Vila Flores – RS", fundacao: "1988",
-    slogan: "Grande como as minhas ideias!",
-    certificacoes: ["ISO 9001:2015", "ISO 14001:2015"],
-    sobre: [
-      "Fundada em 1988 em Vila Flores (RS), a Alumiconte nasceu da Esquadrias Conte, dos irmãos Ari e Mauri Conte, que começaram a produzir em alumínio pela falta de fornecedores de componentes.",
-      "Hoje produz componentes, perfis e persianas em um único local para os setores moveleiro, industrial e da construção civil. O portfólio passa de 4.500 itens, com processos próprios de anodização, pintura eletrostática e sublimação.",
-      "É certificada ISO 9001:2015 e ISO 14001:2015, usa energia 100% renovável, tem estação própria de tratamento de efluentes e oferece assistência técnica especializada para adaptar as soluções aos projetos.",
-    ],
-    linhas: [
-      "Perfis para móveis: puxador, quadro de vidro, trilho de correr e vitrine",
-      "Perfis que recebem LED",
-      "Coleções de acabamento Madlor (amadeirado) e Pétreo",
-      "Coleção Sensorial: perfis ripados para painéis e portas",
-      "Componentes para esquadrias e persianas sob medida",
-      "Sistemas de esquadrias para construção civil",
-    ],
-    catalogo: "https://www.alumiconte.com.br/wp-content/uploads/2026/09/Catalogo-Moveleiro_Edicao-5_REV-03_WEB_.pdf",
-    catalogosExtras: [{ nome: "Perfis para móveis com LED (PDF)", url: "https://www.alumiconte.com.br/wp-content/uploads/2026/10/FOLDER_PERFIS-DE-LED_WEB_REV-01_.pdf" }],
-    site: "https://www.alumiconte.com.br/pt/",
-    logo: "logo-alumiconte.webp",
-    videos: [{ id: "fgJghjG9kTE", titulo: "Alumiconte – Feita por pessoas" }, { id: "P6fODVi8poY", titulo: "Alumiconte 38 anos" }], // canal oficial no YouTube (autoria conferida)
-    fotos: [{ src: "alumiconte-industria.webp", alt: "Vista aérea da Alumiconte" }],
   },
   {
     slug: "glass-house", nome: "Glass House", segmento: "vidros",
@@ -383,7 +357,7 @@ const REPRESENTADAS = [
 ];
 
 // Ordem de exibição (a mesma do site antigo, com a Glass House na frente)
-const ORDEM = ["glass-house", "alumiconte", "bragagnolo", "alcaplas", "hd-ferragens", "puxe", "formato", "alpa", "plastiben", "ageplast", "iluminium", "mmn", "benpor", "sannypack"];
+const ORDEM = ["glass-house", "bragagnolo", "alcaplas", "hd-ferragens", "puxe", "formato", "alpa", "plastiben", "ageplast", "iluminium", "mmn", "benpor", "sannypack"];
 REPRESENTADAS.sort((a, b) => ORDEM.indexOf(a.slug) - ORDEM.indexOf(b.slug));
 
 // Peças do roupeiro (foto images/roupeiro/roupeiro-2000.webp).
@@ -1119,6 +1093,8 @@ function htaccess() {
   const linhas = REPRESENTADAS.map((r) => `Redirect 301 /${r.slug}/ /representadas/${r.slug}.html`);
   linhas.push("Redirect 301 /politicas-de-privacidade/ /politica-de-privacidade.html");
   linhas.push("Redirect 301 /sample-page/ /");
+  // Indústrias que a DH deixou de representar: os endereços antigos vão para a lista de representadas.
+  ["alumiconte"].forEach((slug) => linhas.push(`Redirect 301 /${slug}/ /representadas/`, `Redirect 301 /representadas/${slug}.html /representadas/`));
   return `# Redirecionamentos dos endereços antigos (WordPress) para o site novo\n# Mantém o Google e links salvos funcionando.\n${linhas.join("\n")}\n\nErrorDocument 404 /404.html\n\n${HTACCESS_EXTRA}`;
 }
 
