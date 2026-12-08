@@ -20,7 +20,7 @@ const SITE = {
   endereco: "Rua Rotary Internacional, 299 – Bairro Pedregal",
   cidade: "Lagoa Vermelha – RS",
   telefone: "5433586050",          // fixo do escritório
-  whatsapp: "5554996260648",       // WhatsApp principal (com 55 + DDD)
+  whatsapp: "5554999758770",       // WhatsApp principal (com 55 + DDD): José Reis
   email: "atendimento@dh.ind.br",
   horario: "Seg. a sex., 8h às 18h",
   // Números de credibilidade informados pela DH (o de indústrias é contado automaticamente)
@@ -60,6 +60,7 @@ const primeiroNome = (p) => p.nome.split(" ")[0];
 // Textos conferidos nos sites oficiais das representadas (novembro de 2026).
 // Link de catálogo: endereço completo (site da indústria) ou arquivo em catalogos/ (servido pelo próprio site).
 const linkPdf = (u, base) => (/^https?:/.test(u) ? u : base + u);
+// fotos: { src, alt, pos? } — pos = object-position, para escolher a parte da foto que aparece no recorte.
 // catalogo = catálogo principal (botão do card); catalogosExtras = outros PDFs na página da empresa.
 // Catálogos em dhrepresentacoes.com.br/wp-content: mover para a pasta do site antes de desligar o WordPress.
 const REPRESENTADAS = [
@@ -260,7 +261,7 @@ const REPRESENTADAS = [
     site: "https://www.iluminiumbrasil.com.br/",
     logo: "logo-iluminium.webp",
     logoZoom: 1.25, // o arquivo tem margem transparente; aumenta só este logo
-    fotos: [],
+    fotos: [{ src: "iluminium-empresa.webp", alt: "Fachada da Iluminium Brasil", pos: "50% 4%" }],
   },
   {
     slug: "bragagnolo", nome: "Bragagnolo", segmento: "embalagens",
@@ -406,7 +407,7 @@ const PECAS = [
     marcas: ["hd-ferragens"] },
   { id: "vidro", nome: "Vidro, perfil e baguete", x: 64.1, y: 35.8, img: "zoom-vidro.webp",
     texto: "O vidro da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
-    marcas: ["glass-house", "ageplast", "alumiconte"] },
+    marcas: ["glass-house", "alumiconte", "ageplast"] }, // mesma ordem do título: vidro, perfil, baguete
   { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71, y: 88.2, img: "zoom-sistema-correr.webp",
     texto: "A roldana que faz a porta deslizar, com parafuso para regular a altura.",
     marcas: ["plastiben"] },
@@ -901,7 +902,7 @@ function pageRep(r) {
     : "";
 
   const fotos = r.fotos && r.fotos.length
-    ? `<div class="gallery g${Math.min(r.fotos.length, 2)}">${r.fotos.map((f) => `<figure><img src="${base}images/representadas/${f.src}" alt="${esc(f.alt)}" loading="lazy"></figure>`).join("")}</div>`
+    ? `<div class="gallery g${Math.min(r.fotos.length, 2)}">${r.fotos.map((f) => `<figure><img src="${base}images/representadas/${f.src}" alt="${esc(f.alt)}"${f.pos ? ` style="object-position: ${f.pos}"` : ""} loading="lazy"></figure>`).join("")}</div>`
     : "";
 
   const mesmas = REPRESENTADAS.filter((o) => o.slug !== r.slug && o.segmento === r.segmento);
