@@ -407,7 +407,7 @@ const PECAS = [
     marcas: ["hd-ferragens"] },
   { id: "vidro", nome: "Vidro, perfil e baguete", x: 64.1, y: 35.8, img: "zoom-vidro.webp",
     texto: "O vidro da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
-    marcas: ["glass-house", "alumiconte", "ageplast"] }, // mesma ordem do título: vidro, perfil, baguete
+    marcas: ["glass-house", "mmn", "ageplast"] }, // mesma ordem do título: vidro, perfil, baguete
   { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71, y: 88.2, img: "zoom-sistema-correr.webp",
     texto: "A roldana que faz a porta deslizar, com parafuso para regular a altura.",
     marcas: ["plastiben"] },
@@ -705,7 +705,7 @@ function pageHome() {
   const VENDEDORES = EQUIPE.filter((p) => p.atende), GERENCIA = EQUIPE.filter((p) => !p.atende);
   const teamTabs = VENDEDORES.map((p, i) => {
     const s = slugPessoa(p), foto = fotoPessoa(p);
-    return `<button type="button" class="member" role="tab" id="tab-${s}" aria-controls="painel-${s}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--tone:${i % 3}">
+    return `<button type="button" class="member" role="tab" id="tab-${s}" aria-controls="painel-${s}" aria-selected="false" tabindex="${i === 0 ? 0 : -1}" style="--tone:${i % 3}">
           <span class="member-photo">${foto ? `<img src="${base}${foto}" alt="" loading="lazy">` : `<span aria-hidden="true">${iniciaisPessoa(p)}</span>`}</span>
           <span class="member-name">${esc(p.nome)}</span>
           <span class="member-role">${esc(p.cargo)}</span>
@@ -715,7 +715,7 @@ function pageHome() {
   const teamPanels = VENDEDORES.map((p, i) => {
     const s = slugPessoa(p), nome = primeiroNome(p), reps = repsDe(p);
     const titulo = p.atende ? `Representadas atendidas por ${esc(nome)}` : `${esc(nome)} atende todas as representadas`;
-    return `<div class="member-panel" role="tabpanel" id="painel-${s}" aria-labelledby="tab-${s}" tabindex="0">
+    return `<div class="member-panel" role="tabpanel" id="painel-${s}" aria-labelledby="tab-${s}" tabindex="0" hidden>
         <div class="member-panel-head">
           <div>
             <h3>${titulo}</h3>
@@ -781,10 +781,14 @@ function pageHome() {
     <div class="wrap">
       <div class="sec-head">
         <h2>Equipe comercial</h2>
-        <p>Cada representante atende um grupo de indústrias. Escolha um nome para ver quais são e falar direto com ele pelo WhatsApp, telefone ou e-mail.</p>
+        <p>Cada representante atende um grupo de indústrias e fala direto com você pelo WhatsApp, telefone ou e-mail.</p>
       </div>
       <div class="team-tabs" role="tablist" aria-label="Equipe comercial">
         ${teamTabs}
+      </div>
+      <div class="member-panel member-intro" id="painel-intro">
+        <h3>Conheça nossos representantes</h3>
+        <p>Escolha um nome acima para ver as indústrias que ele atende e os contatos dele.</p>
       </div>
       ${teamPanels}
       <div class="office-contacts">

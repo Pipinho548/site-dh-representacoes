@@ -69,7 +69,8 @@
     });
   }
 
-  // Equipe: escolher um vendedor mostra as representadas que ele atende
+  // Equipe: ao abrir, nenhum representante vem selecionado (aparece o convite "Conheça nossos representantes").
+  // Escolher um nome troca o convite pelas representadas que ele atende.
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".team-tabs [role=tab]"));
   if (tabs.length) {
     var show = function (tab, focus) {
@@ -79,6 +80,8 @@
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
+      var intro = document.getElementById("painel-intro");
+      if (intro) intro.hidden = true;
       if (focus) tab.focus();
     };
     tabs.forEach(function (tab, i) {
@@ -96,7 +99,8 @@
         show(tabs[(i + k + tabs.length) % tabs.length], true);
       });
     });
-    show(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0], false);
+    var jaAberto = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0];
+    if (jaAberto) show(jaAberto, false);
   }
 
   // Formulário de contato → abre o WhatsApp (ou o e-mail) com a mensagem pronta
