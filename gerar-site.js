@@ -525,10 +525,11 @@ function footer(base, home) {
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <img src="${base}images/logo-dh.webp" alt="${SITE.nome}" width="240" height="178" loading="lazy">
+      <p class="footer-about">Representação comercial de ${REPRESENTADAS.length} indústrias do setor moveleiro.</p>
       <p>${SITE.endereco}<br>${SITE.cidade}</p>
     </div>
     <div>
-      <h2>Site</h2>
+      <h2>Navegação</h2>
       <ul>
         <li><a href="${base}representadas/index.html">Representadas</a></li>
         <li><a href="${h}#a-dh">A DH</a></li>
@@ -583,7 +584,7 @@ function repRow(r, base) {
             <p class="rep-where">${onde.map(esc).join("<br>")}</p>
             <div class="rep-act">
               ${r.catalogo ? `<a class="btn btn-line" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : ""}
-              <a class="btn btn-text" href="${url}">Ver empresa</a>
+              <a class="btn btn-text" href="${url}">Ver indústria</a>
             </div>
           </li>`;
 }
@@ -595,10 +596,10 @@ function repCard(r, base) {
           <a class="rep-card-logo" href="${url}" tabindex="-1" aria-hidden="true">${logo(r, base)}</a>
           <div class="rep-card-body">
             <span class="tag">${SEGMENTOS[r.segmento].nome}</span>
-            <h3><a href="${url}">${esc(r.nome)}</a></h3>
+            <h2><a href="${url}">${esc(r.nome)}</a></h2>
             <p>${esc(r.resumo)}</p>
             <div class="rep-card-act">
-              <a class="btn btn-line" href="${url}">Saiba mais</a>
+              <a class="btn btn-line" href="${url}">Ver indústria</a>
               ${r.catalogo ? `<a class="btn btn-text" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : `<a class="btn btn-text" href="${wa(SITE.whatsapp, `Olá! Vim pelo site da DH Representações e gostaria de receber o catálogo da ${r.nome}.`)}" target="_blank" rel="noopener">Pedir catálogo</a>`}
             </div>
           </div>
@@ -668,7 +669,7 @@ function room(base) {
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
   return `<div class="room" data-sel="${PECAS[0].id}">
         <div class="room-stage">
-          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1117" alt="Roupeiro com portas de correr de vidro e interior em madeira todo iluminado por perfis de LED, gavetas e caixas de embalagem ao lado" loading="lazy">
+          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1117" alt="Roupeiro com portas de correr de vidro em perfil de alumínio, prateleiras iluminadas por fita de LED, gavetas com puxadores e caixas de embalagem ao lado" loading="lazy">
           ${spots}
         </div>
         <div class="room-panel">
@@ -689,7 +690,10 @@ function pageHome() {
 
   // Equipe: cards com foto; ao escolher um vendedor, mostra as representadas que ele atende
   const slugPessoa = (p) => p.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
-  const fotoPessoa = (p) => ["jpg", "png", "webp"].map((e) => `images/equipe/${slugPessoa(p)}.${e}`).find((f) => fs.existsSync(path.join(__dirname, f)));
+  // Fotos reais em images/equipe/. Com FOTOS_EXEMPLO=1, usa as de exemplo de images/equipe-exemplo/
+  // (fora do git: são fotos de banco de imagens, só para ver o layout no computador).
+  const pastasFoto = process.env.FOTOS_EXEMPLO ? ["images/equipe", "images/equipe-exemplo"] : ["images/equipe"];
+  const fotoPessoa = (p) => pastasFoto.flatMap((d) => ["jpg", "png", "webp"].map((e) => `${d}/${slugPessoa(p)}.${e}`)).find((f) => fs.existsSync(path.join(__dirname, f)));
   const iniciaisPessoa = (p) => p.nome.split(" ").filter((w) => w.length > 2).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const repsDe = (p) => (p.atende ? p.atende.map((s) => REPRESENTADAS.find((r) => r.slug === s)).filter(Boolean) : REPRESENTADAS);
   const VENDEDORES = EQUIPE.filter((p) => p.atende), GERENCIA = EQUIPE.filter((p) => !p.atende);
@@ -729,6 +733,7 @@ function pageHome() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: SITE.nome,
+    description: `Escritório de representação comercial de ${n} indústrias do setor moveleiro: ferragens, perfis, vidros, iluminação LED e embalagens.`,
     url: SITE.url + "/",
     logo: SITE.url + "/images/logo-dh.png",
     telephone: "+55" + SITE.telefone,
@@ -738,8 +743,8 @@ function pageHome() {
   };
 
   return head({
-    title: "DH Representações | Representação comercial em Lagoa Vermelha – RS",
-    description: `Representação comercial em Lagoa Vermelha (RS): ${n} indústrias de componentes e ferragens para móveis, perfis, vidros, iluminação LED e embalagens. Peça catálogo e orçamento.`,
+    title: "Representação comercial para o setor moveleiro | DH Representações",
+    description: `Representação comercial de ${n} indústrias do setor moveleiro em Lagoa Vermelha (RS): ferragens, perfis, vidros, LED e embalagens. Peça catálogo e orçamento.`,
     canonical: SITE.url + "/",
     base,
     extraHead: `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n`,
@@ -748,11 +753,11 @@ function pageHome() {
   <section class="hero">
     <div class="hero-photo" style="background-image:url('${base}images/escritorio.webp')" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <h1><span>${porExtenso(n)} indústrias.</span> <span>Um só contato.</span></h1>
-      <p class="hero-lead">Ferragens, perfis, vidros, iluminação LED e embalagens para a indústria de móveis, com atendimento direto do vendedor.</p>
+      <h1><span>${porExtenso(n)} indústrias.</span> <span>Um só contato.</span><span class="visually-hidden"> Representação comercial para a indústria moveleira.</span></h1>
+      <p class="hero-lead">Ferragens, perfis, vidros, iluminação LED e embalagens para o setor moveleiro. Várias indústrias, representadas pela mesma equipe comercial.</p>
       <div class="hero-actions">
         <a class="btn btn-whats btn-lg" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Pedir orçamento</a>
-        <a class="btn btn-ghost btn-lg" href="${base}representadas/index.html">Ver representadas</a>
+        <a class="btn btn-ghost btn-lg" href="${base}representadas/index.html">Ver as ${n} indústrias</a>
       </div>    </div>
   </section>
 
@@ -760,7 +765,7 @@ function pageHome() {
     <div class="wrap">
       <div class="sec-head">
         <h2>Do trilho ao puxador</h2>
-        <p>Um roupeiro reúne peças de várias indústrias, e a DH representa todas elas. <span class="if-mouse">Passe o mouse sobre</span><span class="if-touch">Toque nos</span> pontos da foto para ver quem fabrica cada peça.</p>
+        <p>Um roupeiro reúne peças de várias indústrias, e a DH representa todas elas. <span class="if-mouse">Passe o mouse sobre</span><span class="if-touch">Toque nos</span> pontos da foto para ver quais representadas oferecem cada peça.</p>
       </div>
       ${room(base)}
     </div>
@@ -769,8 +774,8 @@ function pageHome() {
   <section class="section section-alu" id="equipe">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Nossa equipe</h2>
-        <p>Escolha um vendedor para ver as representadas que ele atende e falar direto com ele.</p>
+        <h2>Equipe comercial</h2>
+        <p>Cada representante atende um grupo de indústrias. Escolha um nome para ver quais são e falar direto com ele pelo WhatsApp, telefone ou e-mail.</p>
       </div>
       <div class="team-tabs" role="tablist" aria-label="Equipe comercial">
         ${teamTabs}
@@ -790,14 +795,14 @@ function pageHome() {
       <div class="about-grid">
         <div class="about-intro">
           <h2>A DH</h2>
-          <p class="about-lead">Uma empresa de representação comercial com sede em Lagoa Vermelha (RS), criada para encurtar a distância entre fornecedores e clientes.</p>
-          <p>Trabalhamos com base em responsabilidade e comprometimento, e valorizamos produtos que atendam aos padrões de exigência e sustentabilidade do mercado.</p>
+          <p class="about-lead">A DH é um escritório de representação comercial em Lagoa Vermelha (RS), com mais de 20 anos de mercado. Ligamos indústrias do setor moveleiro a fábricas de móveis, marcenarias, revendas e distribuidores.</p>
+          <p>A DH não fabrica nem vende com marca própria: representa as indústrias, e nossa equipe é o seu contato comercial com cada uma delas.</p>
         </div>
         <dl class="reasons">
-          <div><dt>Um contato, ${n} indústrias</dt><dd>Componentes, ferragens, perfis, vidros, iluminação LED e embalagens de ${n} empresas, negociados com a mesma equipe.</dd></div>
-          <div><dt>Atendimento direto</dt><dd>Você fala com o representante pelo WhatsApp, telefone ou e-mail, sem intermediários.</dd></div>
-          <div><dt>Catálogos à mão</dt><dd>Os catálogos das representadas estão no site para você chegar à conversa sabendo o que quer.</dd></div>
-          <div><dt>Indústrias consolidadas</dt><dd>Fabricantes com décadas de mercado, sistemas de gestão da qualidade e grandes parques industriais.</dd></div>
+          <div><dt>Uma equipe, várias indústrias</dt><dd>Ferragens, perfis, vidros, iluminação LED e embalagens negociados com a mesma equipe comercial.</dd></div>
+          <div><dt>Contato direto</dt><dd>Cada indústria tem representante definido, e você fala direto com ele.</dd></div>
+          <div><dt>Catálogos no site</dt><dd>Consulte os catálogos das representadas antes da conversa e chegue sabendo o que procura.</dd></div>
+          <div><dt>Indústrias consolidadas</dt><dd>Entre as representadas há fabricantes com décadas de mercado, certificação ISO e grandes parques industriais.</dd></div>
         </dl>
       </div>
       <ul class="proof">
@@ -811,9 +816,9 @@ function pageHome() {
     <div class="wrap">
       <div class="sec-head"><h2>Missão, visão e valores</h2></div>
       <div class="mvv">
-        <div><h3>Missão</h3><p>Encurtar distâncias entre fornecedores e clientes, trabalhando sempre com responsabilidade e comprometimento e valorizando produtos que atendam aos padrões de exigência e sustentabilidade do mercado global.</p></div>
-        <div><h3>Visão</h3><p>Aprimorar-se cada vez mais em tecnologia e informação de mercado para trazer o que existe de melhor para os nossos parceiros.</p></div>
-        <div><h3>Valores</h3><p>Ganhar reconhecimento pelo trabalho de excelência, prezando sempre pela honestidade e pelos bons valores.</p></div>
+        <div><h3>Missão</h3><p>Encurtar a distância entre fornecedores e clientes, com responsabilidade e comprometimento, valorizando produtos que atendam aos padrões de exigência e sustentabilidade do mercado global.</p></div>
+        <div><h3>Visão</h3><p>Evoluir em tecnologia e conhecimento de mercado para atender cada vez melhor clientes e parceiros.</p></div>
+        <div><h3>Valores</h3><p>Excelência no trabalho, honestidade e bons valores.</p></div>
       </div>
     </div>
   </section>
@@ -822,7 +827,7 @@ function pageHome() {
     <div class="wrap contact-grid">
       <div class="contact-info">
         <h2>Peça um orçamento</h2>
-        <p>Conte o que você precisa. Indicamos a representada e o representante certos para o seu pedido.</p>
+        <p>Diga o que você procura, mesmo sem saber qual indústria fabrica. Nossa equipe indica a representada e o representante certos para o seu pedido.</p>
         <dl class="office">
           <div><dt>Endereço</dt><dd><a href="${mapsUrl}" target="_blank" rel="noopener">${SITE.endereco}<br>${SITE.cidade}</a></dd></div>
           <div><dt>Telefone</dt><dd><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a></dd></div>
@@ -836,13 +841,13 @@ function pageHome() {
         <div class="field"><label for="f-empresa">Empresa <span>opcional</span></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization"></div>
         <div class="field"><label for="f-telefone">Telefone ou WhatsApp</label><input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></div>
         <div class="field"><label for="f-cidade">Cidade e estado</label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" placeholder="Caxias do Sul, RS" required></div>
-        <div class="field full"><label for="f-interesse">Representada <span>opcional</span></label>
+        <div class="field full"><label for="f-interesse">Indústria de interesse <span>opcional</span></label>
           <select id="f-interesse" name="interesse"><option value="">Escolha, se já souber</option>${options}<option>Ainda não sei</option></select></div>
-        <div class="field full"><label for="f-mensagem">O que você precisa <span>opcional</span></label><textarea id="f-mensagem" name="mensagem" rows="4" placeholder="Produtos, quantidades, prazos"></textarea></div>
+        <div class="field full"><label for="f-mensagem">O que você precisa <span>opcional</span></label><textarea id="f-mensagem" name="mensagem" rows="4" placeholder="Produtos, medidas, quantidades e prazo"></textarea></div>
         <div class="field full">
           <button class="btn btn-whats btn-lg btn-block" type="submit">${icon("whats")} Enviar pelo WhatsApp</button>
           <p class="form-alt"><a href="mailto:${SITE.email}" data-mail>Prefiro enviar por e-mail</a></p>
-          <p class="form-note">Abrimos o WhatsApp com a sua mensagem pronta para a nossa equipe. Seus dados seguem a nossa <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
+          <p class="form-note">O WhatsApp abre com a sua mensagem pronta; é só confirmar o envio por lá. Seus dados seguem a nossa <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
         </div>
       </form>
     </div>
@@ -876,7 +881,7 @@ function pageRep(r) {
   const vendedores = vendedoresDe(r.slug);
 
   const facts = [`<div><dt>Segmento</dt><dd>${seg.nome}</dd></div>`];
-  if (r.local) facts.push(`<div><dt>Origem</dt><dd>${esc(r.local)}</dd></div>`);
+  if (r.local) facts.push(`<div><dt>Sede</dt><dd>${esc(r.local)}</dd></div>`);
   if (r.fundacao) facts.push(`<div><dt>Fundação</dt><dd>${r.fundacao}</dd></div>`);
   if (r.certificacoes && r.certificacoes.length) facts.push(`<div><dt>Certificações</dt><dd>${r.certificacoes.map(esc).join(", ")}</dd></div>`);
 
@@ -886,7 +891,7 @@ function pageRep(r) {
   if (r.site) actions.push(`<a class="btn btn-text" href="${r.site}" target="_blank" rel="noopener">Site da ${esc(r.nome)} ${icon("external")}</a>`);
 
   const linhas = r.linhas && r.linhas.length
-    ? `<h2>Produtos e serviços</h2>
+    ? `<h2>Linhas de produtos e serviços</h2>
           <ul class="lines">${r.linhas.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>`
     : "";
 
@@ -899,8 +904,8 @@ function pageRep(r) {
   const outrasTitulo = mesmas.length >= 2 ? `Mais em ${seg.nome.charAt(0).toLowerCase() + seg.nome.slice(1)}` : "Outras representadas";
 
   return head({
-    title: `${r.nome}: ${seg.nome.charAt(0).toLowerCase() + seg.nome.slice(1)} | Representante DH`,
-    description: `${r.resumo} A DH Representações representa a ${r.nome}. Peça catálogo e orçamento.`,
+    title: `${r.nome}: representante comercial | DH Representações`,
+    description: `${r.resumo} Fale com a DH, representante comercial da marca. Peça catálogo e orçamento.`,
     canonical: `${SITE.url}/representadas/${r.slug}.html`,
     base,
   }) + header(base, false) + `
@@ -935,14 +940,14 @@ function pageRep(r) {
         ${linhas}
       </div>
       <aside class="buy">
-        <h2>Compre ${esc(r.nome)} com a DH</h2>
-        ${vendedores.length ? `<p>Fale direto com quem atende a ${esc(r.nome)}:</p>
+        <h2>${vendedores.length > 1 ? "Representantes" : vendedores.length ? "Representante" : "Representação"} da ${esc(r.nome)}</h2>
+        ${vendedores.length ? `<p>${vendedores.length > 1 ? "Os representantes da DH que atendem" : "O representante da DH que atende"} a ${esc(r.nome)}:</p>
         <ul class="buy-team">${vendedores.map((p) => `<li>
           <div><strong>${esc(p.nome)}</strong>${p.regiao ? `<span>${esc(p.regiao)}</span>` : ""}</div>
           <a class="btn btn-whats" href="${wa(p.fone, `Olá, ${primeiroNome(p)}! Vim pelo site da DH Representações e gostaria de um orçamento de produtos da ${r.nome}.`)}" target="_blank" rel="noopener" aria-label="Chamar ${esc(p.nome)} no WhatsApp">${icon("whats")} ${esc(primeiroNome(p))}</a>
         </li>`).join("")}</ul>
         <p class="buy-alt">Ou fale com o escritório:<br><a href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">WhatsApp ${formatFone(SITE.whatsapp.slice(2))}</a><br><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a></p>`
-        : `<p>Somos representantes comerciais da ${esc(r.nome)}. Nossa equipe envia catálogo, condições e orçamento.</p>
+        : `<p>A DH representa a ${esc(r.nome)}. Nossa equipe envia catálogo, condições comerciais e orçamento.</p>
         <a class="btn btn-whats btn-block" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Falar no WhatsApp</a>
         <p class="buy-alt"><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
       </aside>
@@ -970,8 +975,8 @@ function pageRepresentadas() {
   const base = "../";
   const n = REPRESENTADAS.length;
   return head({
-    title: `Representadas: ${n} indústrias | DH Representações`,
-    description: `Conheça as ${n} indústrias representadas pela DH: componentes e ferragens para móveis, perfis, vidros, iluminação LED e embalagens. Catálogos e contato direto com o vendedor.`,
+    title: `${n} indústrias representadas | DH Representações`,
+    description: `As ${n} indústrias representadas pela DH: ferragens, perfis de alumínio, vidros, iluminação LED e embalagens para móveis. Catálogos e contato com o representante.`,
     canonical: SITE.url + "/representadas/",
     base,
   }) + header(base, false) + `
@@ -979,8 +984,8 @@ function pageRepresentadas() {
   <section class="rep-hero">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Você está em"><ol><li><a href="${base}index.html">Início</a></li><li aria-current="page">Representadas</li></ol></nav>
-      <h1>Empresas que representamos</h1>
-      <p class="rep-hero-lead">${n} empresas de ${porExtenso(Object.keys(SEGMENTOS).length).toLowerCase()} segmentos. Abra a página de cada empresa ou baixe o catálogo direto daqui.</p>
+      <h1>Indústrias representadas</h1>
+      <p class="rep-hero-lead">${n} indústrias de ${porExtenso(Object.keys(SEGMENTOS).length).toLowerCase()} segmentos, representadas pela mesma equipe comercial. Abra a página de cada uma ou baixe o catálogo nesta página.</p>
     </div>
   </section>
   <section class="section">
@@ -1021,7 +1026,7 @@ function pagePrivacidade() {
       <p>Ao enviar o formulário, o site abre o WhatsApp (ou o seu programa de e-mail) com a mensagem já escrita. Os dados só chegam até nós se você confirmar o envio por lá. O próprio site não guarda nenhuma cópia.</p>
 
       <h2>Para que usamos os dados?</h2>
-      <p>Usamos os seus dados somente para responder ao seu pedido de contato, catálogo ou orçamento, e para encaminhá-lo ao vendedor que atende a representada ou a região informada. Não vendemos nem comercializamos nenhuma informação recebida.</p>
+      <p>Usamos os seus dados somente para responder ao seu pedido de contato, catálogo ou orçamento, e para encaminhá-lo ao representante responsável pela indústria ou pela região informada. Não vendemos nem comercializamos nenhuma informação recebida.</p>
       <p>Qualquer uso para finalidade diferente dessa será feito somente com a sua autorização prévia.</p>
 
       <h2>Serviços de terceiros</h2>

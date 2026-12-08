@@ -111,7 +111,7 @@
         d.get("empresa") ? "*Empresa:* " + d.get("empresa") : null,
         "*Telefone:* " + d.get("telefone"),
         "*Cidade:* " + d.get("cidade"),
-        d.get("interesse") ? "*Representada:* " + d.get("interesse") : null,
+        d.get("interesse") ? "*Indústria de interesse:* " + d.get("interesse") : null,
         d.get("mensagem") ? "" : null,
         d.get("mensagem") || null
       ].filter(function (l) { return l !== null; }).join("\n");

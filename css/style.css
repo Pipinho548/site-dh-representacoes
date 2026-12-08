@@ -252,8 +252,8 @@ img.logo-on-dark { background: var(--ink); }
 .rep-card-logo img { width: 100%; height: 100%; object-fit: contain; }
 .rep-card-body { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; background: #fafbfc; }
 .tag { align-self: flex-start; margin-bottom: 10px; font-size: .8125rem; color: var(--steel); }
-.rep-card h3 { font-size: 1.125rem; margin-bottom: 4px; }
-.rep-card h3 a { color: var(--ink); }
+.rep-card h2 { font-size: 1.125rem; margin-bottom: 4px; }
+.rep-card h2 a { color: var(--ink); }
 .rep-card-body p { margin: 0 0 14px; font-size: .9063rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rep-card-act { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 @media (max-width: 1100px) { .rep-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -262,7 +262,7 @@ img.logo-on-dark { background: var(--ink); }
   .rep-card-logo { padding: 14px 16px; }
   .rep-card-body { padding: 10px 12px 12px; }
   .rep-card .tag, .rep-card-body p, .rep-card-act .btn-text { display: none; }
-  .rep-card h3 { font-size: 1rem; margin-bottom: 10px; }
+  .rep-card h2 { font-size: 1rem; margin-bottom: 10px; }
   .rep-card-act .btn { width: 100%; padding: 8px 10px; }
   .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1) 24px; padding: 0 var(--gutter) 6px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
@@ -502,6 +502,7 @@ img.logo-on-dark { background: var(--ink); }
 /* ---------- Rodapé ---------- */
 .site-footer { background: var(--ink-deep); color: #9fb0c8; font-size: .9688rem; padding-top: 64px; }
 .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr 1.4fr 1.1fr; gap: 40px; padding-bottom: 48px; }
+.footer-about { color: #c9d3e3; margin: 0 0 12px; max-width: 30ch; }
 .footer-brand img { height: 66px; width: auto; margin-bottom: 18px; filter: brightness(0) invert(1); }
 .site-footer h2 { color: #fff; font-size: 1rem; font-stretch: 110%; margin-bottom: 14px; }
 .site-footer ul { list-style: none; display: grid; gap: 8px; }
@@ -564,3 +565,6 @@ h1, h2, h3 { overflow-wrap: break-word; }
   white-space: nowrap; pointer-events: none; box-shadow: 0 2px 8px rgba(13, 24, 48, .35);
 }
 @media (max-width: 560px) { .spot-tag { right: 14px; top: -11px; padding: 1px 7px; font-size: .6875rem; } }
+
+/* Texto lido por leitores de tela e pelo Google, sem aparecer na tela */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
