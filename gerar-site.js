@@ -19,7 +19,7 @@ const SITE = {
   nome: "DH Representações",
   endereco: "Rua Rotary Internacional, 299 – Bairro Pedregal",
   cidade: "Lagoa Vermelha – RS",
-  telefone: "5433586050",          // fixo do escritório
+  // O fixo (54) 3358-6050 foi desativado em 12/2026: o contato do escritório é o WhatsApp.
   whatsapp: "5554999758770",       // WhatsApp principal (com 55 + DDD): José Reis
   email: "atendimento@dh.ind.br",
   horario: "Seg. a sex., 8h às 18h",
@@ -492,7 +492,6 @@ function header(base, home) {
         <li><a href="${h}#equipe">Equipe</a></li>
         <li><a href="${h}#contato">Contato</a></li>
       </ul>
-      <a class="header-phone" href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a>
       <a class="btn btn-whats" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} WhatsApp</a>
     </nav>
   </div>
@@ -527,7 +526,6 @@ function footer(base, home) {
     <div>
       <h2>Contato</h2>
       <ul>
-        <li><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a></li>
         <li><a href="${wa(SITE.whatsapp)}" target="_blank" rel="noopener">WhatsApp ${formatFone(SITE.whatsapp.slice(2))}</a></li>
         <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
         <li>${SITE.horario}</li>
@@ -716,7 +714,7 @@ function pageHome() {
     description: `Escritório de representação comercial de ${n} indústrias do setor moveleiro: ferragens, perfis, vidros, iluminação LED e embalagens.`,
     url: SITE.url + "/",
     logo: SITE.url + "/images/logo-dh.png",
-    telephone: "+55" + SITE.telefone,
+    telephone: "+" + SITE.whatsapp,
     email: SITE.email,
     address: { "@type": "PostalAddress", streetAddress: "Rua Rotary Internacional, 299 – Pedregal", addressLocality: "Lagoa Vermelha", addressRegion: "RS", addressCountry: "BR" },
     openingHours: "Mo-Fr 08:00-18:00",
@@ -814,7 +812,6 @@ function pageHome() {
         <p>Diga o que você procura, mesmo sem saber qual indústria fabrica. Nossa equipe indica a representada e o representante certos para o seu pedido.</p>
         <dl class="office">
           <div><dt>Endereço</dt><dd><a href="${mapsUrl}" target="_blank" rel="noopener">${SITE.endereco}<br>${SITE.cidade}</a></dd></div>
-          <div><dt>Telefone</dt><dd><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a></dd></div>
           <div><dt>WhatsApp</dt><dd><a href="${wa(SITE.whatsapp)}" target="_blank" rel="noopener">${formatFone(SITE.whatsapp.slice(2))}</a></dd></div>
           <div><dt>E-mail</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd></div>
           <div><dt>Horário</dt><dd>${SITE.horario}</dd></div>
@@ -930,10 +927,10 @@ function pageRep(r) {
           <div><strong>${esc(p.nome)}</strong>${p.regiao ? `<span>${esc(p.regiao)}</span>` : ""}</div>
           <a class="btn btn-whats" href="${wa(p.fone, `Olá, ${primeiroNome(p)}! Vim pelo site da DH Representações e gostaria de um orçamento de produtos da ${r.nome}.`)}" target="_blank" rel="noopener" aria-label="Chamar ${esc(p.nome)} no WhatsApp">${icon("whats")} ${esc(primeiroNome(p))}</a>
         </li>`).join("")}</ul>
-        <p class="buy-alt">Ou fale com o escritório:<br><a href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">WhatsApp ${formatFone(SITE.whatsapp.slice(2))}</a><br><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a></p>`
+        <p class="buy-alt">Ou fale com o escritório:<br><a href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">WhatsApp ${formatFone(SITE.whatsapp.slice(2))}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>`
         : `<p>A DH representa a ${esc(r.nome)}. Nossa equipe envia catálogo, condições comerciais e orçamento.</p>
         <a class="btn btn-whats btn-block" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Falar no WhatsApp</a>
-        <p class="buy-alt"><a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
+        <p class="buy-alt"><a href="mailto:${SITE.email}">${SITE.email}</a></p>`}
       </aside>
     </div>
     ${fotos ? `<div class="wrap">${fotos}</div>` : ""}
@@ -1033,7 +1030,7 @@ function pagePrivacidade() {
       <p>A DH Representações se reserva o direito de alterar esta política sempre que necessário, visando oferecer mais segurança e conveniência. Recomendamos que você a consulte periodicamente.</p>
 
       <h2>Contato</h2>
-      <p>Em caso de dúvidas ou solicitações sobre esta política, entre em contato pelo e-mail <a href="mailto:${SITE.email}">${SITE.email}</a> ou pelo telefone <a href="${tel(SITE.telefone)}">${formatFone(SITE.telefone)}</a>.</p>
+      <p>Em caso de dúvidas ou solicitações sobre esta política, entre em contato pelo e-mail <a href="mailto:${SITE.email}">${SITE.email}</a> ou pelo WhatsApp <a href="${wa(SITE.whatsapp)}" target="_blank" rel="noopener">${formatFone(SITE.whatsapp.slice(2))}</a>.</p>
     </div>
   </section>
 </main>
