@@ -378,38 +378,38 @@ const REPRESENTADAS = [
 const ORDEM = ["glass-house", "alumiconte", "bragagnolo", "alcaplas", "hd-ferragens", "puxe", "formato", "alpa", "plastiben", "ageplast", "iluminium", "mmn", "benpor", "sannypack"];
 REPRESENTADAS.sort((a, b) => ORDEM.indexOf(a.slug) - ORDEM.indexOf(b.slug));
 
-// Peças do roupeiro (foto images/roupeiro/roupeiro-1376.webp).
+// Peças do roupeiro (foto images/roupeiro/roupeiro-2000.webp).
 // x/y = posição do ponto clicável na foto, em % da largura e da altura.
 // img = foto de detalhe que aparece ao lado quando a peça é escolhida.
 const PECAS = [
-  { id: "led", nome: "Iluminação LED", x: 43.6, y: 14.7, img: "zoom-led.webp",
+  { id: "led", nome: "Iluminação LED", x: 43.75, y: 26.7, img: "zoom-led.webp",
     texto: "A fita de LED e o perfil difusor embaixo das prateleiras: luz contínua, sem pontos aparentes.",
     marcas: ["iluminium", "ageplast"] },
-  { id: "trilho-superior", nome: "Trilho superior", x: 50.9, y: 11.2, img: "zoom-trilho-superior.webp",
+  { id: "trilho-superior", nome: "Trilho superior", x: 50.25, y: 10.6, img: "zoom-trilho-superior.webp",
     texto: "O trilho de plástico no alto do roupeiro, onde correm as guias das portas.",
     marcas: ["alpa"] },
-  { id: "puxador-porta", nome: "Puxador da porta", x: 21.2, y: 46.9, img: "zoom-puxador-porta.webp",
+  { id: "puxador-porta", nome: "Puxador da porta", x: 20.9, y: 50.1, img: "zoom-puxador-porta.webp",
     texto: "O puxador em perfil de alumínio na borda da porta de correr.",
     marcas: ["mmn"] },
-  { id: "puxadores", nome: "Puxadores das gavetas", x: 43.6, y: 61.7, img: "zoom-puxadores.webp",
+  { id: "puxadores", nome: "Puxadores das gavetas", x: 43.6, y: 61.8, img: "zoom-puxadores.webp",
     texto: "Os puxadores de alça das gavetas, com acabamento metalizado.",
     marcas: ["puxe"] },
-  { id: "puxador-bolinha", nome: "Puxador bolinha", x: 56.8, y: 67.4, img: "zoom-puxador-bolinha.webp",
+  { id: "puxador-bolinha", nome: "Puxador bolinha", x: 56.75, y: 68.8, img: "zoom-puxador-bolinha.webp",
     texto: "O puxador bolinha das gavetas, injetado e com acabamento metalizado.",
     marcas: ["formato"] },
-  { id: "corredica", nome: "Corrediça telescópica", x: 46.7, y: 74.9, img: "zoom-corredica.webp",
+  { id: "corredica", nome: "Corrediça telescópica", x: 38.1, y: 76.3, img: "zoom-corredica.webp",
     texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
     marcas: ["hd-ferragens"] },
-  { id: "vidro", nome: "Vidro, perfil e baguete", x: 71.9, y: 33.9, img: "zoom-vidro.webp",
-    texto: "O vidro fumê da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
+  { id: "vidro", nome: "Vidro, perfil e baguete", x: 64.1, y: 35.8, img: "zoom-vidro.webp",
+    texto: "O vidro da porta, o perfil de alumínio que o emoldura e a baguete plástica que prende o vidro no perfil.",
     marcas: ["glass-house", "ageplast", "alumiconte"] },
-  { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71.9, y: 88.0, img: "zoom-sistema-correr.webp",
+  { id: "sistema-correr", nome: "Sistema de porta de correr", x: 71, y: 88.2, img: "zoom-sistema-correr.webp",
     texto: "A roldana que faz a porta deslizar, com parafuso para regular a altura.",
     marcas: ["plastiben"] },
-  { id: "trilho-inferior", nome: "Trilho inferior", x: 50.9, y: 87.5, img: "zoom-trilho-inferior.webp",
+  { id: "trilho-inferior", nome: "Trilho inferior", x: 50.25, y: 87.3, img: "zoom-trilho-inferior.webp",
     texto: "O trilho de alumínio no chão, por onde as portas correm.",
     marcas: ["mmn"] },
-  { id: "embalagem", nome: "Embalagens", rotulo: "Embalagens", x: 88.3, y: 80.7, img: "zoom-embalagem.webp",
+  { id: "embalagem", nome: "Embalagens", rotulo: "Embalagens", x: 88, y: 80.6, img: "zoom-embalagem.webp",
     texto: "A caixa de papelão, a fita adesiva, as cantoneiras de isopor e o filme stretch que protegem o móvel até chegar ao cliente.",
     marcas: ["bragagnolo", "alcaplas", "sannypack", "benpor"] },
 ];
@@ -671,7 +671,7 @@ function room(base) {
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
   return `<div class="room" data-sel="${PECAS[0].id}">
         <div class="room-stage">
-          <img class="room-photo" src="${base}images/roupeiro/roupeiro-800.webp" srcset="${base}images/roupeiro/roupeiro-800.webp 800w, ${base}images/roupeiro/roupeiro-1376.webp 1376w" sizes="(min-width: 1180px) 1100px, 100vw" width="1376" height="768" alt="Roupeiro com portas de correr de vidro fumê, interior em madeira iluminado por fitas de LED, gavetas e caixas de embalagem ao lado" loading="lazy">
+          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1117" alt="Roupeiro com portas de correr de vidro e interior em madeira todo iluminado por perfis de LED, gavetas e caixas de embalagem ao lado" loading="lazy">
           ${spots}
         </div>
         <div class="room-panel">
