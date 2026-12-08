@@ -61,7 +61,8 @@ const primeiroNome = (p) => p.nome.split(" ")[0];
 // Link de catálogo: endereço completo (site da indústria) ou arquivo em catalogos/ (servido pelo próprio site).
 const linkPdf = (u, base) => (/^https?:/.test(u) ? u : base + u);
 // fotos: { src, alt, pos? } — pos = object-position, para escolher a parte da foto que aparece no recorte.
-// catalogo = catálogo principal (botão do card); catalogosExtras = outros PDFs na página da empresa.
+// catalogo = catálogo principal (botão do card); catalogoNome = nome do botão na página da empresa
+// (padrão "Catálogo em PDF"); catalogosExtras = outros PDFs na página da empresa.
 // Catálogos em dhrepresentacoes.com.br/wp-content: mover para a pasta do site antes de desligar o WordPress.
 const REPRESENTADAS = [
   {
@@ -137,22 +138,25 @@ const REPRESENTADAS = [
   },
   {
     slug: "puxe", nome: "Puxe Componentes", segmento: "moveis",
-    resumo: "Puxadores, aramados, pés e chapas para móveis e estofados.",
+    resumo: "Acessórios para móveis e estofados: aramados, porta-cintos, pés, chapas e puxadores.",
     local: "Arapongas – PR",
     slogan: "Qualidade e bom gosto em acessórios para móveis.",
     sobre: [
       "Localizada em Arapongas, no norte do Paraná, a Puxe Componentes fabrica acessórios para móveis em aramado, tubos e chapas, entre outros, para a indústria moveleira, estofados e redes de lojas para profissionais da movelaria.",
       "Trabalha com equipamentos de alto padrão tecnológico e envia para indústrias de todas as regiões do Brasil. Tem sistema próprio de tratamento de efluentes.",
     ],
+    // O forte da Puxe são os acessórios: eles vêm antes dos puxadores nas linhas e no catálogo
+    // (a Formato é a referência de puxadores no roupeiro, para as duas não concorrerem lado a lado).
     linhas: [
-      "Puxadores: mais de 20 modelos, como Clean, Firenze, Monaco e Trento",
       "Aramados: fruteira, porta-cinto, porta-taça e roupeiro desdobrável",
       "Pés para móveis",
       "Chapas angulares e chapa engate sofá",
       "Porta-panos",
+      "Puxadores: mais de 20 modelos, como Clean, Firenze, Monaco e Trento",
     ],
-    catalogo: "catalogos/Puxe-Puxadores.pdf",
-    catalogosExtras: [{ nome: "Catálogo de acessórios (PDF)", url: "catalogos/Puxe-Acessorios.pdf" }],
+    catalogo: "catalogos/Puxe-Acessorios.pdf",
+    catalogoNome: "Catálogo de acessórios (PDF)",
+    catalogosExtras: [{ nome: "Catálogo de puxadores (PDF)", url: "catalogos/Puxe-Puxadores.pdf" }],
     site: "https://puxecomponentes.com.br/",
     logo: "logo-puxe.webp",
     fotos: [{ src: "puxe-empresa.webp", alt: "Sede da Puxe Componentes" }],
@@ -370,11 +374,10 @@ const PECAS = [
   { id: "trilho-superior", nome: "Trilho superior", x: 50.25, y: 10.6, img: "zoom-trilho-superior.webp",
     texto: "O trilho de plástico no alto do roupeiro, onde correm as guias das portas.",
     marcas: ["alpa"] },
+  // Todas as gavetas usam o mesmo puxador reto (Formato). A Puxe entra pelos acessórios (porta-cinto),
+  // para as duas não aparecerem lado a lado com o mesmo produto.
   { id: "puxadores", nome: "Puxadores das gavetas", x: 43.6, y: 61.8, img: "zoom-puxadores.webp",
-    texto: "Os puxadores de alça das gavetas, com acabamento metalizado.",
-    marcas: ["puxe"] },
-  { id: "puxador-bolinha", nome: "Puxador bolinha", x: 56.75, y: 68.8, img: "zoom-puxador-bolinha.webp",
-    texto: "O puxador bolinha das gavetas, injetado e com acabamento metalizado.",
+    texto: "Os puxadores de alça das gavetas, injetados e com acabamento metalizado.",
     marcas: ["formato"] },
   { id: "corredica", nome: "Corrediça telescópica", x: 38.1, y: 76.3, img: "zoom-corredica.webp",
     texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
@@ -867,7 +870,7 @@ function pageRep(r) {
   if (r.certificacoes && r.certificacoes.length) facts.push(`<div><dt>Certificações</dt><dd>${r.certificacoes.map(esc).join(", ")}</dd></div>`);
 
   const actions = [`<a class="btn btn-whats btn-lg" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Pedir orçamento</a>`];
-  if (r.catalogo) actions.push(`<a class="btn btn-line btn-lg" href="${linkPdf(r.catalogo, base)}" target="_blank" rel="noopener">${icon("download")} Catálogo em PDF</a>`);
+  if (r.catalogo) actions.push(`<a class="btn btn-line btn-lg" href="${linkPdf(r.catalogo, base)}" target="_blank" rel="noopener">${icon("download")} ${esc(r.catalogoNome || "Catálogo em PDF")}</a>`);
   (r.catalogosExtras || []).forEach((c) => actions.push(`<a class="btn btn-line btn-lg" href="${linkPdf(c.url, base)}" target="_blank" rel="noopener">${icon("download")} ${esc(c.nome)}</a>`));
   if (r.site) actions.push(`<a class="btn btn-text" href="${r.site}" target="_blank" rel="noopener">Site da ${esc(r.nome)} ${icon("external")}</a>`);
 
