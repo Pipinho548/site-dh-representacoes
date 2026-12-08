@@ -693,8 +693,7 @@ function pageHome() {
 
   // Equipe: cards com foto; ao escolher um vendedor, mostra as representadas que ele atende
   const slugPessoa = (p) => p.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
-  // Fotos em images/equipe/<slug>.jpg. Hoje são fotos de exemplo do Pexels (licença livre, sem crédito obrigatório):
-  // trocar pelas fotos reais dos representantes, com o mesmo nome de arquivo.
+  // Fotos dos representantes em images/equipe/<slug>.webp (quadradas; o site recorta em círculo).
   const fotoPessoa = (p) => ["jpg", "png", "webp"].map((e) => `images/equipe/${slugPessoa(p)}.${e}`).find((f) => fs.existsSync(path.join(__dirname, f)));
   const iniciaisPessoa = (p) => p.nome.split(" ").filter((w) => w.length > 2).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const repsDe = (p) => (p.atende ? p.atende.map((s) => REPRESENTADAS.find((r) => r.slug === s)).filter(Boolean) : REPRESENTADAS);
