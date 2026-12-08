@@ -571,3 +571,10 @@ h1, h2, h3 { overflow-wrap: break-word; }
 
 /* Celular: a foto do escritório mostra o mostruário (lado direito), não a parede lisa */
 @media (max-width: 760px) { .hero-photo { background-position: 70% center; } }
+
+/* A DH: entrada ao rolar até a seção (as classes só são postas pelo JS; sem JS tudo aparece parado) */
+#a-dh { overflow-x: clip; }
+.proof strong { font-variant-numeric: tabular-nums; }
+.from-left { opacity: 0; transform: translateX(-48px); }
+.from-right { opacity: 0; transform: translateX(48px); }
+.from-left.is-in, .from-right.is-in { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--delay, 0s); }

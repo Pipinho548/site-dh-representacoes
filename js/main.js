@@ -152,6 +152,60 @@
     });
   });
 
+  // A DH: o texto entra pela esquerda, os diferenciais pela direita e os números contam do zero,
+  // só quando a seção aparece na tela. Sem suporte ou com "reduzir movimento", tudo fica parado no lugar.
+  var sobre = document.getElementById("a-dh");
+  if (sobre && !reduceMotion && "IntersectionObserver" in window) {
+    var intro = sobre.querySelector(".about-intro");
+    var itens = Array.prototype.slice.call(sobre.querySelectorAll(".reasons > div"));
+    var numeros = Array.prototype.slice.call(sobre.querySelectorAll(".proof strong"));
+    var abaixoDaTela = function (el) { return el.getBoundingClientRect().top > window.innerHeight; };
+
+    // Só esconde o que ainda está abaixo da tela (quem chega por link direto vê tudo pronto)
+    if (intro && abaixoDaTela(intro)) intro.classList.add("from-left");
+    itens.forEach(function (el, i) {
+      if (!abaixoDaTela(el)) return;
+      el.classList.add("from-right");
+      el.style.setProperty("--delay", (0.1 + i * 0.1) + "s");
+    });
+    // Revela ao entrar na tela. Quando algo aparece, tudo o que vem antes também aparece
+    // (numa rolagem rápida o navegador não avisa sobre o que passou direto por cima da tela).
+    var alvos = Array.prototype.slice.call(sobre.querySelectorAll(".from-left, .from-right"));
+    var gatilhos = alvos.concat(sobre.querySelector(".proof") || []);
+    var revelar = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var ate = gatilhos.indexOf(e.target);
+        gatilhos.slice(0, ate + 1).forEach(function (el) {
+          if (alvos.indexOf(el) > -1) el.classList.add("is-in");
+          revelar.unobserve(el);
+        });
+      });
+    }, { threshold: 0.15 });
+    gatilhos.forEach(function (el) { revelar.observe(el); });
+
+    // Conta do zero até o número. O texto final já está no HTML: se a animação não rodar, ele continua certo.
+    var contar = function (el) {
+      var m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
+      if (!m) return;
+      var alvo = Number(m[2]), inicio = null, dur = 1600;
+      var passo = function (t) {
+        if (inicio === null) inicio = t;
+        var p = Math.min((t - inicio) / dur, 1);
+        el.textContent = m[1] + Math.round(alvo * (1 - Math.pow(1 - p, 3))) + m[3];
+        if (p < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
+    var contador = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) contar(e.target);
+        if (e.isIntersecting || e.boundingClientRect.top < 0) contador.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    numeros.forEach(function (el) { if (abaixoDaTela(el)) contador.observe(el); });
+  }
+
   // Ano no rodapé
   var y = document.getElementById("ano");
   if (y) y.textContent = new Date().getFullYear();
