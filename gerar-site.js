@@ -176,6 +176,7 @@ const REPRESENTADAS = [
   },
   {
     slug: "ageplast", nome: "Ageplast", segmento: "perfis",
+    semCatalogo: true, // a indústria não tem catálogo: o card não mostra "Pedir catálogo"
     resumo: "Perfis plásticos extrudados e coextrudados, difusores de LED e projetos sob medida.",
     local: "Caxias do Sul – RS",
     slogan: "Perfis personalizados para seus projetos.",
@@ -260,6 +261,7 @@ const REPRESENTADAS = [
   },
   {
     slug: "bragagnolo", nome: "Bragagnolo", segmento: "embalagens",
+    semCatalogo: true, // a indústria não tem catálogo: o card não mostra "Pedir catálogo"
     resumo: "Papel, papelão ondulado e embalagens, com certificação ISO 9001 e FSC.",
     local: "Faxinal dos Guedes – SC",
     slogan: "Embalando o presente, preservando o futuro.",
@@ -339,6 +341,7 @@ const REPRESENTADAS = [
   {
     // Sem site no ar (benpor.com.br é página provisória). Dados: logo da empresa e registro público do CNPJ.
     slug: "benpor", nome: "Benpor", segmento: "embalagens",
+    semCatalogo: true, // a indústria não tem catálogo: o card não mostra "Pedir catálogo"
     resumo: "Soluções em EPS (isopor), fabricadas em Lagoa Vermelha (RS).",
     local: "Lagoa Vermelha – RS", fundacao: "2023",
     slogan: "Qualidade, inovação e soluções.",
@@ -600,7 +603,7 @@ function repCard(r, base) {
             <p>${esc(r.resumo)}</p>
             <div class="rep-card-act">
               <a class="btn btn-line" href="${url}">Ver indústria</a>
-              ${r.catalogo ? `<a class="btn btn-text" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : `<a class="btn btn-text" href="${wa(SITE.whatsapp, `Olá! Vim pelo site da DH Representações e gostaria de receber o catálogo da ${r.nome}.`)}" target="_blank" rel="noopener">Pedir catálogo</a>`}
+              ${r.catalogo ? `<a class="btn btn-text" href="${r.catalogo}" target="_blank" rel="noopener">${icon("download")} Catálogo</a>` : r.semCatalogo ? "" : `<a class="btn btn-text" href="${wa(SITE.whatsapp, `Olá! Vim pelo site da DH Representações e gostaria de receber o catálogo da ${r.nome}.`)}" target="_blank" rel="noopener">Pedir catálogo</a>`}
             </div>
           </div>
         </li>`;
