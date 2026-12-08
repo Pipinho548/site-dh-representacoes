@@ -119,6 +119,8 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 .hero-inner { position: relative; }
 .hero h1 { color: #fff; font-size: clamp(2.2rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -0.03em; font-weight: 790; margin-bottom: 26px; }
 .hero h1 span { display: block; }
+.hero h1 .hero-brand { color: #5cb4f2; font-size: min(1em, calc((100vw - 48px) / 10.2)); } /* "Representações" cabe inteira no celular */
+.hero h1 .hero-brand::after { content: ""; display: block; width: 3.2em; max-width: 60%; height: 4px; margin-top: .32em; border-radius: 2px; background: #5cb4f2; }
 .hero-lead { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; color: #dfe6f1; margin-bottom: 36px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-ghost { border-color: rgba(255, 255, 255, .55); color: #fff; background: transparent; }

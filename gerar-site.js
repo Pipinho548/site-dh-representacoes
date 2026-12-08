@@ -755,11 +755,11 @@ function pageHome() {
   <section class="hero">
     <div class="hero-photo" style="background-image:url('${base}images/escritorio.webp')" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <h1><span>${porExtenso(n)} indústrias.</span> <span>Um só contato.</span><span class="visually-hidden"> Representação comercial para a indústria moveleira.</span></h1>
-      <p class="hero-lead">Ferragens, perfis, vidros, iluminação LED e embalagens para o setor moveleiro. Várias indústrias, representadas pela mesma equipe comercial.</p>
+      <h1><span>Venha para</span> <span class="hero-brand">DH Representações</span><span class="visually-hidden">: representação comercial de ${n} indústrias do setor moveleiro.</span></h1>
+      <p class="hero-lead">Nós temos a solução para a sua empresa.<br>Conheça nosso trabalho de sucesso!</p>
       <div class="hero-actions">
         <a class="btn btn-whats btn-lg" href="${wa(SITE.whatsapp, msg)}" target="_blank" rel="noopener">${icon("whats")} Pedir orçamento</a>
-        <a class="btn btn-ghost btn-lg" href="${base}representadas/index.html">Ver as ${n} indústrias</a>
+        <a class="btn btn-ghost btn-lg" href="#a-dh">Conhecer melhor</a>
       </div>    </div>
   </section>
 
@@ -801,7 +801,7 @@ function pageHome() {
           <p>A DH não fabrica nem vende com marca própria: representa as indústrias, e nossa equipe é o seu contato comercial com cada uma delas.</p>
         </div>
         <dl class="reasons">
-          <div><dt>Uma equipe, várias indústrias</dt><dd>Ferragens, perfis, vidros, iluminação LED e embalagens negociados com a mesma equipe comercial.</dd></div>
+          <div><dt>${n} indústrias. Um só contato.</dt><dd>Ferragens, perfis, vidros, iluminação LED e embalagens negociados com a mesma equipe comercial.</dd></div>
           <div><dt>Contato direto</dt><dd>Cada indústria tem representante definido, e você fala direto com ele.</dd></div>
           <div><dt>Catálogos no site</dt><dd>Consulte os catálogos das representadas antes da conversa e chegue sabendo o que procura.</dd></div>
           <div><dt>Indústrias consolidadas</dt><dd>Entre as representadas há fabricantes com décadas de mercado, certificação ISO e grandes parques industriais.</dd></div>
