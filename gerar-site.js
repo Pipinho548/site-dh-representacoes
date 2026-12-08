@@ -379,6 +379,9 @@ const PECAS = [
   { id: "puxadores", nome: "Puxadores das gavetas", x: 43.6, y: 61.8, img: "zoom-puxadores.webp",
     texto: "Os puxadores de alça das gavetas, injetados e com acabamento metalizado.",
     marcas: ["formato"] },
+  { id: "porta-cinto", nome: "Porta-cinto", x: 76.6, y: 41, img: "zoom-porta-cinto.webp",
+    texto: "O porta-cinto aramado com ganchos, preso na lateral do roupeiro, para deixar os cintos pendurados e à mão.",
+    marcas: ["puxe"] },
   { id: "corredica", nome: "Corrediça telescópica", x: 38.1, y: 76.3, img: "zoom-corredica.webp",
     texto: "A ferragem que faz a gaveta abrir por inteiro, com deslizamento suave sobre esferas.",
     marcas: ["hd-ferragens"] },
@@ -652,7 +655,7 @@ function room(base) {
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
   return `<div class="room" data-sel="${PECAS[0].id}">
         <div class="room-stage">
-          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1117" alt="Roupeiro com portas de correr de vidro em perfil de alumínio, prateleiras iluminadas por fita de LED, gavetas com puxadores e caixas de embalagem ao lado" loading="lazy">
+          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1125" alt="Roupeiro com portas de correr de vidro em perfil de alumínio, prateleiras iluminadas por fita de LED, gavetas com puxadores, porta-cinto com cintos e caixas de embalagem ao lado" loading="lazy">
           ${spots}
         </div>
         <div class="room-panel">
