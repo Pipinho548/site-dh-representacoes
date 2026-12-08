@@ -53,6 +53,7 @@ const EQUIPE = [
   { nome: "Higor dos Reis",   cargo: "Representante comercial", fone: "47997689965", email: "higor@dh.ind.br",
     atende: ["glass-house", "alcaplas", "ageplast", "puxe", "iluminium", "alumiconte"], regiao: "Litoral de Santa Catarina" },
 ];
+EQUIPE.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")); // ordem alfabética em todo o site
 const vendedoresDe = (slug) => EQUIPE.filter((p) => (p.atende || []).includes(slug));
 const primeiroNome = (p) => p.nome.split(" ")[0];
 
