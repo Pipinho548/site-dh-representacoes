@@ -369,7 +369,6 @@ const REPRESENTADAS = [
     catalogo: "https://sannypack.com.br/wp-content/uploads/2026/03/Catalogo-Sannypack.pdf",
     site: "https://sannypack.com.br/",
     logo: "logo-sannypack.svg",
-    logoEscuro: true, // logo oficial é claro (feito para fundo escuro)
     fotos: [],
   },
 ];
@@ -690,10 +689,9 @@ function pageHome() {
 
   // Equipe: cards com foto; ao escolher um vendedor, mostra as representadas que ele atende
   const slugPessoa = (p) => p.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-");
-  // Fotos reais em images/equipe/. Com FOTOS_EXEMPLO=1, usa as de exemplo de images/equipe-exemplo/
-  // (fora do git: são fotos de banco de imagens, só para ver o layout no computador).
-  const pastasFoto = process.env.FOTOS_EXEMPLO ? ["images/equipe", "images/equipe-exemplo"] : ["images/equipe"];
-  const fotoPessoa = (p) => pastasFoto.flatMap((d) => ["jpg", "png", "webp"].map((e) => `${d}/${slugPessoa(p)}.${e}`)).find((f) => fs.existsSync(path.join(__dirname, f)));
+  // Fotos em images/equipe/<slug>.jpg. Hoje são fotos de exemplo do Pexels (licença livre, sem crédito obrigatório):
+  // trocar pelas fotos reais dos representantes, com o mesmo nome de arquivo.
+  const fotoPessoa = (p) => ["jpg", "png", "webp"].map((e) => `images/equipe/${slugPessoa(p)}.${e}`).find((f) => fs.existsSync(path.join(__dirname, f)));
   const iniciaisPessoa = (p) => p.nome.split(" ").filter((w) => w.length > 2).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const repsDe = (p) => (p.atende ? p.atende.map((s) => REPRESENTADAS.find((r) => r.slug === s)).filter(Boolean) : REPRESENTADAS);
   const VENDEDORES = EQUIPE.filter((p) => p.atende), GERENCIA = EQUIPE.filter((p) => !p.atende);
