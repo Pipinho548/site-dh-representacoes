@@ -11,6 +11,14 @@
 const fs = require("fs");
 const path = require("path");
 
+// Versão dos arquivos que o navegador guarda por muito tempo (fotos: 1 ano; CSS e JS: 1 semana).
+// O endereço ganha ?v=<impressão do arquivo>: quando a foto muda, o endereço muda e todo mundo vê a nova.
+const crypto = require("crypto");
+const v = (rel) => {
+  try { return rel + "?v=" + crypto.createHash("md5").update(fs.readFileSync(path.join(__dirname, rel))).digest("hex").slice(0, 8); }
+  catch (e) { return rel; }
+};
+
 // ---------------------------------------------------------
 // DADOS
 // ---------------------------------------------------------
@@ -473,7 +481,7 @@ function head({ title, description, canonical, base, extraHead = "", image = "/i
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${base}css/style.css">
+<link rel="stylesheet" href="${base}${v("css/style.css")}">
 ${extraHead}</head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -544,7 +552,7 @@ function footer(base, home) {
   </div>
 </footer>
 <a class="whats-float" href="${wa(SITE.whatsapp, "Olá! Vim pelo site da DH Representações.")}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">${icon("whats")}</a>
-<script src="${base}js/main.js" defer></script>
+<script src="${base}${v("js/main.js")}" defer></script>
 </body>
 </html>
 `;
@@ -610,7 +618,7 @@ function repIndex(base, lista) {
 // ---------------------------------------------------------
 function panelHtml(p, i, base) {
   const marcas = p.marcas.map((slug) => REPRESENTADAS.find((r) => r.slug === slug)).filter(Boolean);
-  return `<figure class="panel-photo"><img src="${base}images/roupeiro/${p.img}" alt="Detalhe: ${esc(p.nome.toLowerCase())}" loading="lazy"></figure>
+  return `<figure class="panel-photo"><img src="${base}${v("images/roupeiro/" + p.img)}" alt="Detalhe: ${esc(p.nome.toLowerCase())}" loading="lazy"></figure>
           <div class="panel-body">
             <div class="panel-head">
               <span class="panel-count">Peça ${i + 1} de ${PECAS.length}</span>
@@ -635,7 +643,7 @@ function panelHtml(p, i, base) {
 function popHtml(p, base) {
   const marcas = p.marcas.map((slug) => REPRESENTADAS.find((r) => r.slug === slug)).filter(Boolean);
   return `<div class="pop" id="pop-${p.id}">
-              <img src="${base}images/roupeiro/${p.img}" alt="" loading="lazy">
+              <img src="${base}${v("images/roupeiro/" + p.img)}" alt="" loading="lazy">
               <div class="pop-body">
                 <h3>${esc(p.nome)}</h3>
                 <p>${esc(p.texto)}</p>
@@ -655,7 +663,7 @@ function room(base) {
   const tpls = PECAS.map((p, i) => `<template data-peca="${p.id}">${panelHtml(p, i, base)}</template>`).join("\n      ");
   return `<div class="room" data-sel="${PECAS[0].id}">
         <div class="room-stage">
-          <img class="room-photo" src="${base}images/roupeiro/roupeiro-1000.webp" srcset="${base}images/roupeiro/roupeiro-1000.webp 1000w, ${base}images/roupeiro/roupeiro-2000.webp 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1125" alt="Roupeiro com portas de correr de vidro em perfil de alumínio, prateleiras iluminadas por fita de LED, gavetas com puxadores, porta-cinto com cintos e caixas de embalagem ao lado" loading="lazy">
+          <img class="room-photo" src="${base}${v("images/roupeiro/roupeiro-1000.webp")}" srcset="${base}${v("images/roupeiro/roupeiro-1000.webp")} 1000w, ${base}${v("images/roupeiro/roupeiro-2000.webp")} 2000w" sizes="(min-width: 1180px) 1100px, 100vw" width="2000" height="1125" alt="Roupeiro com portas de correr de vidro em perfil de alumínio, prateleiras iluminadas por fita de LED, gavetas com puxadores, porta-cinto com cintos e caixas de embalagem ao lado" loading="lazy">
           ${spots}
         </div>
         <div class="room-panel">
